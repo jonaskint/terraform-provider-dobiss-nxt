@@ -10,7 +10,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 
-	dobiss "github.com/you/terraform-provider-dobiss/internal/client"
+	dobiss "github.com/jonaskint/terraform-provider-dobiss/internal/client"
 )
 
 var _ provider.Provider = &DobissProvider{}
@@ -22,10 +22,10 @@ func New() provider.Provider {
 type DobissProvider struct{}
 
 type providerModel struct {
-	BaseURL           types.String `tfsdk:"base_url"`            // e.g. https://your.mydobiss.com
-	JWTSecret         types.String `tfsdk:"jwt_secret"`          // from NXT admin UI
-	TokenTTLSeconds   types.Int64  `tfsdk:"token_ttl_seconds"`   // default 30
-	InsecureSkipVerify types.Bool  `tfsdk:"insecure_skip_verify"`// local http if needed
+	BaseURL            types.String `tfsdk:"base_url"`             // e.g. https://your.mydobiss.com
+	JWTSecret          types.String `tfsdk:"jwt_secret"`           // from NXT admin UI
+	TokenTTLSeconds    types.Int64  `tfsdk:"token_ttl_seconds"`    // default 30
+	InsecureSkipVerify types.Bool   `tfsdk:"insecure_skip_verify"` // local http if needed
 }
 
 func (p *DobissProvider) Metadata(ctx context.Context, req provider.MetadataRequest, resp *provider.MetadataResponse) {
@@ -75,4 +75,3 @@ func (p *DobissProvider) DataSources(ctx context.Context) []func() datasource.Da
 		NewDiscoverDataSource,
 	}
 }
-

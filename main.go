@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"github.com/hashicorp/terraform-plugin-framework/providerserver"
-	"github.com/you/terraform-provider-dobiss/internal/provider"
+	"github.com/jonaskint/terraform-provider-dobiss/internal/provider"
 )
 
 func main() {
@@ -12,4 +12,3 @@ func main() {
 		Address: "registry.terraform.io/you/dobiss",
 	})
 }
-
